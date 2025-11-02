@@ -1,0 +1,203 @@
+
+.header{
+    height: 55px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+
+    background-color: white;
+
+    border : 1px solid rgb(184, 184, 184);
+
+    z-index : 300;
+}
+.left-section{
+    display: flex;
+    align-items: center;
+}
+.hamburger-menu{
+    height: 24px;
+    margin-right: 24px;
+    margin-left: 24px;
+}
+.youtube-logo{
+    height: 20px;
+}
+.middle-section{
+    flex : 1;
+    margin-left: 70px;
+    margin-right: 35px;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar-container {
+  display: flex; /* Cho 2 phần tử con nằm ngang */
+  flex: 1; /* Chiếm hết không gian còn lại */
+  height: 40px; /* Đặt chiều cao cố định */
+
+  /* Đây là phần tạo ra viền và bo tròn */
+  border: 1px solid rgb(192, 192, 192);
+  border-radius: 20px; /* <--- Bo tròn tại đây */
+  
+  /* Chuyển box-shadow từ input ra ngoài hộp */
+  box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.05);
+
+  /* Giúp flex: 1 hoạt động ổn định */
+  min-width: 0; 
+}
+
+/* 2. Ô Input (Bên trong hộp) */
+.search-bar {
+  flex: 1;
+  height: 100%; /* <-- Tự động dãn bằng chiều cao 40px của hộp */
+  padding-left: 10px;
+  
+  /* RẤT QUAN TRỌNG: XÓA TẤT CẢ VIỀN VÀ BÓNG CŨ */
+  border: none;
+  border-radius: 20px 0 0 20px;
+  box-shadow: none;
+
+  width: 0; /* Cần thiết để flex: 1 hoạt động */
+  background-color: transparent; /* Đảm bảo nền trong suốt */
+}
+
+/* 3. Nút Search (Bên trong hộp) */
+.search-button {
+  height: 100%; /* <-- Tự động dãn bằng chiều cao 40px của hộp */
+  width: 66px;
+  background-color: rgb(240, 240, 240);
+  
+  /* RẤT QUAN TRỌNG: XÓA TẤT CẢ VIỀN VÀ MARGIN CŨ */
+  border: none;
+  margin-left: 0; 
+  margin-right: 0; 
+  
+  /* Tạo một đường kẻ ngăn cách (thay cho viền cũ) */
+  border-left: 1px solid rgb(222, 222, 222);
+  
+  /* Giữ lại tooltip */
+  position: relative;
+    border-radius: 0 20px 20px 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.search-bar::placeholder{
+    font-family: Roboto,Arial;
+    font-size: 16px;
+}
+.search-bar:focus{
+    outline: none;
+}
+.search-bar-container:focus-within{
+    border: 1px solid #1c62b9;
+    box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.15);
+}
+.search-icon{
+    height: 25px;
+}
+.voice-search-button{
+    height: 40px;
+    width: 40px;
+    border: none;
+    border-radius: 20px;
+    background-color: rgb(243, 243, 243);
+    margin-left: 20px;
+}
+.voice-search-icon{
+    height: 24px;
+}
+.youtube-logo-container,
+.search-button, 
+.voice-search-button,
+.upload-icon-container,
+.youtube-apps-icon-container,
+.notifications-icon-container{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.youtube-logo-container .tooltip,
+.search-button .tooltip, 
+.voice-search-button .tooltip,
+.upload-icon-container .tooltip,
+.youtube-apps-icon-container .tooltip,
+.notifications-icon-container .tooltip{
+    position: absolute;
+    background-color: gray;
+    color: white;
+    padding: 9px 8px;
+    border-radius : 2px;
+    font-size: 12px;
+    bottom: -50px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.youtube-logo-container:hover .tooltip,
+.search-button:hover .tooltip,
+.voice-search-button:hover .tooltip,
+.upload-icon-container:hover .tooltip,
+.youtube-apps-icon-container:hover .tooltip,
+.notifications-icon-container:hover .tooltip{
+    opacity: 1;
+}
+.youtube-logo-container .tooltip
+{ 
+    padding: 6px;
+    background-color: rgb(59, 59, 59);
+    bottom: -20px;
+    right: -70px
+}
+.search-button .tooltip{
+    padding: 6px;
+    background-color: rgb(59, 59, 59);
+    bottom: -20px;
+    right: -20px
+}
+
+.right-section{
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-right: 24px;
+    flex-shrink: 0;
+}
+.upload-icon{
+    height: 24px;
+}
+.youtube-apps-icon{
+    height: 24px;
+    
+}
+.notifications-icon{
+    height: 24px;
+}
+.notifications-icon-container{
+    position: relative;
+}
+.notifications-count{
+    font-size: 11px;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: rgb(199, 0, 0);
+    color: white;
+    padding : 2px 5px; 
+    border-radius: 10px;
+}
+.avatar-user{
+    height: 32px;
+    border-radius: 16px
+}
